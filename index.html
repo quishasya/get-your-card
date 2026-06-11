@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Get Your Card</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schoolbell&display=swap" rel="stylesheet">
+
+</head>
+<body class="font-['Instrument_Serif']">
+    
+<div class="bg-[#0A33C8] overflow-x-hidden">
+
+    <!-- SECTION 1 -->
+    <section class="h-screen flex items-center justify-center">
+        <h1 id="heyText" class="text-white text-7xl md:text-9xl italic">
+        </h1>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="youGotMailSection"
+        class="relative h-screen flex items-center justify-center overflow-hidden">
+
+        <!-- Flower kiri -->
+        <img src="assets/flower-left.png"
+            class="absolute bottom-0 left-10 w-0 md:w-70 flower-left opacity-0">
+
+        <!-- Flower kanan -->
+        <img src="assets/flower-right.png"
+            class="absolute bottom-0 right-10 w-0 md:w-100 flower-right opacity-0">
+
+        <!-- Clover -->
+        <img src="assets/clover-radamiring.png"
+            class="absolute bottom-96 md:bottom-90 left-1/2 -translate-x-1/2 z-12 md:-ml-10 w-0 md:w-20 clover opacity-0">
+
+        <!-- Title -->
+        <div class="relative mb-10 flex flex-col items-center">
+
+            <h1 id="mailTitle"
+                class="text-white text-7xl md:text-9xl italic text-center opacity-0">
+                you got <br> mail!
+            </h1>
+
+            <h1 id="mailM"
+                class="text-white absolute bottom-17 left-5 md:left-9 z-12 text-7xl md:text-9xl italic hidden md:block md:opacity-0">
+                m
+            </h1>
+
+            <a href="identify.html"
+                id="continueBtn"
+                class="mt-10 text-white text-xl opacity-0 hover:text-white/70 transition">
+                Continue →
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+<style>
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(120px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes popUp {
+        0% {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        70% {
+            transform: scale(1.08);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .slide-up {
+        animation: slideUp 1s ease forwards;
+    }
+
+    .pop-up {
+        animation: popUp .8s ease forwards;
+    }
+
+    .fade-in {
+        animation: fadeIn .8s ease forwards;
+    }
+</style>
+
+<script>
+
+    // ==========================
+    // TYPEWRITER HEY!
+    // ==========================
+
+    const text = "Hey!";
+    const target = document.getElementById("heyText");
+
+    let i = 0;
+
+    function typeWriter() {
+
+        if (i < text.length) {
+
+            target.innerHTML += text.charAt(i);
+
+            i++;
+
+            setTimeout(typeWriter, 400);
+
+        } else {
+
+            // selesai ngetik -> scroll ke bawah
+            setTimeout(() => {
+
+                document
+                    .getElementById('youGotMailSection')
+                    .scrollIntoView({
+                        behavior: 'smooth'
+                    });
+
+            }, 1500);
+
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        typeWriter();
+    });
+
+    // ==========================
+    // YOU GOT MAIL ANIMATION
+    // ==========================
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                // flower kiri
+                document
+                    .querySelector('.flower-left')
+                    .classList.add('slide-up');
+
+                // flower kanan
+                setTimeout(() => {
+
+                    document
+                        .querySelector('.flower-right')
+                        .classList.add('slide-up');
+
+                }, 250);
+
+                // clover
+                setTimeout(() => {
+
+                    document
+                        .querySelector('.clover')
+                        .classList.add('slide-up');
+
+                }, 500);
+
+                // title
+                setTimeout(() => {
+
+                    document
+                        .getElementById('mailTitle')
+                        .classList.add('pop-up');
+
+                    document
+                        .getElementById('mailM')
+                        .classList.add('pop-up');
+
+                }, 900);
+
+                // continue button
+                setTimeout(() => {
+
+                    document
+                        .getElementById('continueBtn')
+                        .classList.add('fade-in');
+
+                }, 1800);
+
+                observer.disconnect();
+            }
+
+        });
+
+    }, {
+        threshold: 0.5
+    });
+
+    observer.observe(
+        document.getElementById('youGotMailSection')
+    );
+
+</script>
+</body>
+</html>

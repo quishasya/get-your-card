@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Get Your Card</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schoolbell&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="font-['Instrument_Serif'] bg-[#0A33C8] overflow-x-hidden">
+    <div class="min-h-screen flex flex-col items-center justify-center">
+
+        <h1 id="identifyText" class="text-white text-5xl md:text-7xl italic text-center mb-8">
+
+        </h1>
+
+        <form id="identifyForm"
+            class="bg-white/10 backdrop-blur-sm border border-white/40 rounded-lg active:border-white font-['Schoolbell'] text-white "
+            action="greeting.html" method="GET">
+            <input id="nameInput" type="text" name="name" placeholder="Enter your name (or secret code) here"
+                class="px-4 py-2 rounded w-54 md:w-72">
+
+            <button type="submit" class="px-4 py-2 bg-white text-[#0A33C8] rounded">
+                Submit
+            </button>
+        </form>
+    </div>
+
+    <!-- pop up alert -->
+    <div id="toast"
+        class="fixed bottom-16 left-1/2 -translate-x-1/2 bg-white text-[#0A33C8] px-6 py-3 font-['Schoolbell'] rounded-lg shadow-lg opacity-0 transition-all duration-300 pointer-events-none">
+    </div>
+
+    <script>
+        function typeWriter(elementId, text, speed = 100) {
+
+            const target = document.getElementById(elementId);
+
+            let i = 0;
+
+            function typing() {
+
+                if (i < text.length) {
+
+                    target.innerHTML = text.substring(0, i + 1);
+
+                    i++;
+
+                    setTimeout(typing, speed);
+                }
+            }
+
+            typing();
+        }
+
+        function showToast(message) {
+
+            const toast = document.getElementById("toast");
+
+            toast.textContent = message;
+
+            toast.classList.remove("opacity-0");
+            toast.classList.add("opacity-100");
+
+            setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0");
+            }, 2500);
+        }
+
+        document.getElementById("identifyForm").addEventListener("submit", function (e) {
+
+            const name = document.getElementById("nameInput").value.trim();
+
+            if (!name) {
+                e.preventDefault();
+                showToast("woi isi dulu lah!");
+                return;
+            }
+
+            localStorage.setItem("graduateName", name);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            typeWriter(
+                'identifyText',
+                'Eh..? May i know <br> who is this..??',
+                50
+            );
+
+        });
+    </script>
+</body>
+
+</html>

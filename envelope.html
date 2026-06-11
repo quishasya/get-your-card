@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Get Your Card</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schoolbell&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="font-['Instrument_Serif'] bg-[#0A33C8] overflow-x-hidden">
+    <div class="min-h-screen bg-[#0A33C8] flex flex-col items-center justify-center">
+
+        <img id="envelope" onclick="openEnvelope()" src="assets/envelope-closed.png" class="w-64 cursor-pointer">
+
+        <p id="envelope-text" class="text-white text-lg mt-4 italic hover:text-white/40 transition-colors duration-300">
+            click to open!
+        </p>
+
+    </div>
+
+    <script>
+        const name = localStorage.getItem("graduateName");
+        console.log(name);
+
+        function openEnvelope() {
+
+            const envelope = document.getElementById('envelope');
+
+            envelope.src = "assets/envelope-opened.png";
+
+            const envelopeText = document.getElementById('envelope-text');
+            envelopeText.textContent = "Opening.....";
+
+            setTimeout(() => {
+                window.location.href = `bouquet.html?name=${encodeURIComponent(name)}`;
+            }, 2000);
+
+        }
+    </script>
+</body>
+
+</html>

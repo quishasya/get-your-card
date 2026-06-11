@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Get Your Card</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schoolbell&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="font-['Instrument_Serif'] bg-[#0A33C8] overflow-x-hidden">
+    <div class="min-h-screen relative">
+
+        <img src="assets/flower-left.png" class="absolute bottom-0 left-10 w-0 h-0 md:w-40">
+
+        <img src="assets/flower-right.png" class="absolute bottom-0 right-10 w-0 h-0 md:w-60">
+
+        <div class="flex items-center justify-center min-h-screen">
+            <h1 id="greetingText" class="text-white text-5xl md:text-7xl italic max-w-2xl mb-10 text-center"></h1>
+        </div>
+
+        <a href="envelope.html" id="continueBtn" class="absolute bottom-60 left-1/2 -translate-x-1/2
+           text-white text-xl opacity-0 hover:text-white/70">
+            Continue →
+        </a>
+
+    </div>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1.5s ease forwards;
+        }
+    </style>
+
+    <script>
+        const name = localStorage.getItem("graduateName");
+        function typeWriter(elementId, text, speed = 100) {
+
+            const target = document.getElementById(elementId);
+
+            let i = 0;
+
+            function typing() {
+
+                if (i < text.length) {
+
+                    target.innerHTML = text.substring(0, i + 1);
+
+                    i++;
+
+                    setTimeout(typing, speed);
+
+                } else {
+
+                    document
+                        .getElementById('continueBtn')
+                        .classList.remove('opacity-0');
+
+                    document
+                        .getElementById('continueBtn')
+                        .classList.add('fade-in-up');
+                }
+            }
+
+            typing();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const params = new URLSearchParams(window.location.search);
+
+            const name = params.get("name");
+
+            typeWriter(
+                'greetingText',
+                `Oh, Hi ${name}!<br>Something special awaits for you...`,
+                50
+            );
+
+        });
+    </script>
+
+</body>
+
+</html>

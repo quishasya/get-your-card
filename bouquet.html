@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Get Your Card</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schoolbell&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="font-['Instrument_Serif'] bg-[#0A33C8] overflow-x-hidden">
+    <div class="min-h-screen bg-[#051E7A] flex flex-col items-center justify-center">
+
+        <h1 class="text-white fade-in-up text-center text-4xl md:text-6xl italic mb-10">
+            Happy Graduation!
+        </h1>
+
+        <div class="py-6 flex items-center">
+            <img src="assets/flower-right.png" class="w-60 bouquet opacity-0" alt="">
+        </div>
+
+        <p class="mt-6 mx-4 text-2xl text-white text-center md:text-4xl fade-in-up opacity-0">
+            Congratulations! After three years of hard work, you’ve finally graduated!
+        </p>
+
+        <a id="arrow-next" class="mt-4 text-2xl text-white cursor-pointer opacity-0" onclick="next()">→</a>
+
+    </div>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.1.0/dist/confetti.min.js"></script>
+
+    <script>
+        
+        const params = new URLSearchParams(window.location.search);
+        const name = localStorage.getItem("graduateName");
+
+        window.addEventListener("load", () => {
+
+            const bouquet = document.querySelector(".bouquet");
+            const arrow = document.getElementById("arrow-next");
+
+            // Munculkan bouquet
+            bouquet.classList.add("fade-in-up");
+
+            // Confetti
+            const positions = [
+                { x: window.innerWidth * 0.5, y: window.innerHeight * 0.6 },
+                { x: window.innerWidth * 0.25, y: window.innerHeight * 0.4 },
+                { x: window.innerWidth * 0.75, y: window.innerHeight * 0.3 }
+            ];
+
+            positions.forEach((position, index) => {
+                setTimeout(() => {
+                    confetti({ position });
+                }, index * 250);
+            });
+
+            // Munculkan tombol next
+            setTimeout(() => {
+                arrow.classList.remove("opacity-0");
+                arrow.classList.add("fade-in", "animate-bounce");
+            }, 3000);
+
+        });
+
+        function next() {
+            window.location.href = `card.html?name=${encodeURIComponent(name)}`;
+        }
+    </script>
+</body>
+
+</html>
